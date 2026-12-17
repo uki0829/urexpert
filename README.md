@@ -60,6 +60,8 @@ Add `skills/my-skill/SKILL.md` to make `/my-skill` available automatically. Upda
 
 ## How it works
 
+The [principal engineer profile](.agents/rules/urexpert.md) describes how urexpert makes decisions. [AGENTS.md](AGENTS.md) routes requests to the [skills](skills/) that carry them out.
+
 ![Refine and plan the request with the audience in mind. Build, optionally add a visual, verify, and deliver. A failed check returns to build. Save checkpoints throughout.](docs/workflow.svg)
 
 For the onboarding request, the agent can review the guide and run the demo in parallel. If the chart works but the instructions miss a step, it revises the guide and tests the corrected steps. A simple question can skip the full workflow.
