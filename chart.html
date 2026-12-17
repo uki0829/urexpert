@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Chart studio</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#f5f6fa;color:#18223b;font:15px system-ui,sans-serif}
+main{width:min(1080px,92%);margin:auto;padding-bottom:40px}
+header,.row,footer{display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap}
+header{height:92px;border-bottom:1px solid #dce0ea;font-size:18px;font-weight:700;letter-spacing:-.5px}
+svg{vertical-align:middle;margin-right:9px}
+button,input,select{font:inherit;color:inherit;border-radius:8px;border:1px solid #ccd2df;background:white;padding:10px 14px}
+button,select{cursor:pointer;font-size:14px;font-weight:550}
+button:hover,select:hover{border-color:#4560dc}
+button.primary{background:#253ed0;color:white;border-color:#253ed0}
+button.primary:hover{background:#172da6}
+:focus-visible{outline:3px solid #ce6400;outline-offset:3px}
+h1{font-size:clamp(30px,5vw,48px);letter-spacing:-.045em;margin:40px 0 8px;overflow-wrap:anywhere}
+p,footer{color:#56627a;margin:0 0 32px}
+section{display:grid;grid-template-columns:2fr 1fr;border:1px solid #dce0ea;background:white;border-radius:20px;box-shadow:0 8px 24px #17224106}
+article,aside{padding:30px;min-width:0}
+aside{border-left:1px solid #e3e6ef}
+h2{font-size:18px;letter-spacing:-.5px;margin:0}
+.row{min-height:42px;margin-bottom:24px}
+#plot{display:grid;gap:20px;padding:8px 0}
+.bar{display:grid;grid-template-columns:22% 1fr auto;align-items:center;gap:14px;font-variant-numeric:tabular-nums}
+span,b,label{overflow-wrap:anywhere;min-width:0}
+.track{background:#eef1fa;border-radius:6px}
+.fill{height:32px;background:#5266e6;border-radius:6px}
+label{display:grid;grid-template-columns:1fr 46%;align-items:center;gap:10px;margin:12px 0}
+input{width:100%;text-align:right;padding:9px}
+input:invalid{border-color:#bc3428}
+footer{margin:20px 0;font-size:14px}
+#warning{color:#942115}
+@media(max-width:760px){section{grid-template-columns:1fr}aside{border:0;border-top:1px solid #e3e6ef}article,aside{padding:20px}.bar{grid-template-columns:32% 1fr auto;gap:8px;font-size:14px}.row{gap:8px}header{height:76px}}
+</style>
+<main>
+<header><div><svg width="34" height="34" viewBox="0 0 34 34" aria-hidden="true"><rect width="34" height="34" rx="9" fill="#253ed0"/><path stroke="white" stroke-width="4" d="M9 25V15M17 25V7M25 25V11"/></svg>Chart studio</div><button class="primary" id="export">Export CSV ↓</button></header>
+<h1></h1>
+<p id="summary" aria-live="polite"></p>
+<section>
+<article><div class="row"><h2>Comparison</h2><select aria-label="Sort categories"><option>Input order</option><option>Highest first</option><option>Lowest first</option></select></div>
+<div id="plot"></div></article>
+<aside><div class="row"><h2>Edit values</h2><button id="reset">Reset</button></div><div id="inputs"></div><div id="warning" role="alert"></div></aside>
+</section>
+<footer><span>Bars start at zero and scale to the largest value.</span><span>Edits last until reload. Export to keep them.</span></footer>
+</main>
+<script type="application/json">@@DATA@@</script>
+<script>
+const $ = selector => document.querySelector(selector)
+const [title, original] = JSON.parse($('script').textContent)
+const fmt = value => value.toLocaleString('en-US',{maximumFractionDigits:2})
+const sort = $('select')
+document.title = $('h1').textContent = title
+const fields = original.map(([name,value])=>{
+  const label = document.createElement('label')
+  const input = document.createElement('input')
+  Object.assign(input,{type:'number',required:true,min:0,max:1e9,step:0.01,value})
+  input.oninput = draw
+  label.append(name,input)
+  $('#inputs').append(label)
+  return input
+})
+function current(){
+  const rows = original.map(([name],i)=>[name,fields[i].valueAsNumber])
+  if(sort.selectedIndex) rows.sort((a,b)=>(a[1]-b[1])*(sort.selectedIndex===1?-1:1))
+  return rows
+}
+function draw(){
+  const invalid = fields.some(field=>!field.validity.valid)
+  $('#warning').textContent = invalid?'Chart paused. Enter 0 to 1 billion with up to two decimals.':''
+  $('#export').disabled = invalid
+  if(invalid) return
+  const rows = current()
+  const max = Math.max(...rows.map(row=>row[1]))
+  $('#summary').textContent = rows.length+' categories  ·  Highest value '+fmt(max)
+  $('#plot').replaceChildren()
+  for(const [name,value] of rows){
+    const bar = document.createElement('div')
+    bar.className='bar'
+    bar.innerHTML='<span></span><div class="track"><div class="fill"></div></div><b></b>'
+    bar.firstChild.textContent=name
+    bar.lastChild.textContent=fmt(value)
+    bar.querySelector('.fill').style.width=(max?100*value/max:0)+'%'
+    $('#plot').append(bar)
+  }
+}
+sort.onchange=draw
+$('#reset').onclick=()=>{
+  fields.forEach((field,i)=>field.value=original[i][1])
+  sort.selectedIndex=0
+  draw()
+}
+$('#export').onclick=()=>{
+  const lines=current().map(([name,value])=>{
+    const safe=/^\s*[=+@-]/.test(name)?"'"+name:name
+    return '"'+safe.replaceAll('"','""')+'",'+value
+  })
+  const link=document.createElement('a')
+  link.href=URL.createObjectURL(new Blob([['Category,Value',...lines].join('\r\n')],{type:'text/csv'}))
+  link.download='comparison.csv'
+  link.click()
+  setTimeout(()=>URL.revokeObjectURL(link.href),1000)
+}
+draw()
+</script>
+</html>

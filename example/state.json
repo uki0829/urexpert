@@ -1,0 +1,69 @@
+{
+  "version": 1,
+  "spec": {
+    "request": "Chart weekly orders: Monday 146, Tuesday 208, Wednesday 172, Thursday 245, Friday 193",
+    "objective": "Compare weekly orders across 5 categories",
+    "constraints": [
+      "Offline HTML"
+    ],
+    "dependencies": [
+      "chart.html"
+    ],
+    "deliverables": [
+      "index.html"
+    ],
+    "assumptions": [
+      "Values share one unit"
+    ],
+    "criteria": {
+      "data": "Preserve labels and values",
+      "output": "Embed data in the offline chart"
+    },
+    "title": "Weekly orders",
+    "rows": [
+      [
+        "Monday",
+        146.0
+      ],
+      [
+        "Tuesday",
+        208.0
+      ],
+      [
+        "Wednesday",
+        172.0
+      ],
+      [
+        "Thursday",
+        245.0
+      ],
+      [
+        "Friday",
+        193.0
+      ]
+    ]
+  },
+  "tasks": {
+    "render": {
+      "action": "Render interactive chart"
+    },
+    "check": {
+      "action": "Check embedded values",
+      "needs": [
+        "render"
+      ]
+    }
+  },
+  "completed": {
+    "render": "601ac41f7b3cff27273259b5ff8c2a3f86ea56f5d09837225d45cb0b93432692",
+    "check": "Read back index.html"
+  },
+  "blocked": {},
+  "evidence": {
+    "data": "5 labeled values matched after JSON round trip",
+    "output": "index.html matched rendered template, SHA256 601ac41f7b3cff27273259b5ff8c2a3f86ea56f5d09837225d45cb0b93432692"
+  },
+  "decisions": [
+    "Reopen render: Output missing or changed"
+  ]
+}
