@@ -16,7 +16,7 @@ class Tests(unittest.TestCase):
 
     def test_modules(self):
         guide = Path('AGENTS.md').read_text()
-        modules = list(Path('.agents/skills').glob('*/SKILL.md'))
+        modules = list(Path('skills').glob('*/SKILL.md'))
         self.assertGreaterEqual(len(modules), 8)
         for path in modules:
             body = path.read_text()
@@ -99,3 +99,46 @@ class Tests(unittest.TestCase):
     def test_escape(self):
         build('Chart: </script><script> 2, =A1 4', self.folder)
         self.assertNotIn('</script><script>', (self.folder/'index.html').read_text())
+
+
+class SlashCommands(unittest.TestCase):
+    def test_commands(self):
+        import subprocess
+        import sys
+        modules = sorted(Path('skills').glob('*/SKILL.md'))
+        for path in modules:
+            command = '/' + path.parent.name
+            self.assertIn(f'[`{command}`]({path})', Path('README.md').read_text())
+            prompt = subprocess.check_output(
+                [sys.executable, 'skills', '--preview', command, 'check this'], text=True)
+            self.assertIn(path.read_text(), prompt)
+            self.assertTrue(prompt.endswith('User request:\ncheck this\n'))
+            for other in modules:
+                if other != path:
+                    self.assertNotIn(other.read_text(), prompt)
+
+    def test_interactive(self):
+        import subprocess
+        import sys
+        output = subprocess.check_output(
+            [sys.executable, 'skills', '--preview'], text=True,
+            input='/\n/plan first task\n/verify second task\n/exit\n/build ignored\n')
+        self.assertIn('/adapt', output)
+        self.assertIn('skills/plan/SKILL.md', output)
+        self.assertIn('skills/verify/SKILL.md', output)
+        self.assertNotIn('ignored', output)
+
+    def test_handoff(self):
+        import runpy
+        from unittest.mock import patch
+        dispatch = runpy.run_path('skills/__main__.py')['dispatch']
+        with patch('subprocess.run') as run, patch('sys.stderr'):
+            for bad in ['/unknown task', '/../build task', '/plan', '/plan;echo task']:
+                self.assertEqual(dispatch(bad, False), 2)
+            run.assert_not_called()
+            run.return_value.returncode = 7
+            self.assertEqual(dispatch('/build echo $(date)', False), 7)
+            args, kwargs = run.call_args
+            self.assertEqual(args, (['codex', 'exec', '-'],))
+            self.assertIn(Path('skills/build/SKILL.md').read_text(), kwargs['input'])
+            self.assertIn('echo $(date)', kwargs['input'])

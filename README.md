@@ -9,6 +9,7 @@
 
 <p align="center">
   <a href="#quick-start"><strong>Quick start</strong></a> ·
+  <a href="#slash-commands">Commands</a> ·
   <a href="#skill-library">Skill library</a> ·
   <a href="#chart-demo">Chart demo</a> ·
   <a href="#python-runner">Python runner</a> ·
@@ -28,7 +29,34 @@ Open the folder in an agent that reads [AGENTS.md](AGENTS.md). If your agent nee
 
 A useful answer includes a revised guide, the exact command the agent ran, and what it saw in the browser. If a step fails, the agent should fix the instructions and try again.
 
-**Using an existing project?** Copy the skills you want from [`.agents/skills/`](.agents/skills/) and merge the relevant routing instructions into your own `AGENTS.md`. The skills need no Python installation or API key of their own. Your host agent provides the model, tools and permissions.
+**Using an existing project?** Copy the skills you want from [`skills/`](skills/) and merge the relevant routing instructions into your own `AGENTS.md`. The skills need no Python installation or API key of their own. Your host agent provides the model, tools and permissions.
+
+## Slash commands
+
+In a chat that reads `AGENTS.md` and forwards slash text, start a message with a skill name. For example, try one of these requests.
+
+```text
+/refine Make the demo easier to use
+/plan Outline keyboard accessibility improvements
+/verify Run the chart tests and explain any failures
+```
+
+Some clients reserve slash commands or use their own discovery folders. These instructions do not register native menu entries. If your client intercepts a command, use the terminal from the project root.
+
+```sh
+python skills
+```
+
+Type `/` to list skills, enter `/build <task>` to run a task, or type `/exit` to quit. Each request starts a fresh `codex exec` in your working directory using your configured permissions. Include the task or checkpoint path each time. Execution requires Python 3.10+ and a signed-in Codex CLI. Only run skills you trust.
+
+For a single command, use either form below. Preview works offline with Python alone.
+
+```sh
+python skills --preview /plan "Plan a CSV import feature"
+python skills /verify "Check the README links"
+```
+
+Add `skills/my-skill/SKILL.md` to make `/my-skill` available automatically. Update the routing table in `AGENTS.md` if the agent should also select it from ordinary requests.
 
 ## How it works
 
@@ -40,16 +68,16 @@ For the onboarding request, the agent can review the guide and run the demo in p
 
 Each skill is a standalone `SKILL.md`. Follow a link to inspect its inputs, procedure, guardrails and completion criteria.
 
-| Skill | When to use it | What it produces |
+| Command | When to use it | What it produces |
 | :--- | :--- | :--- |
-| [**Refine**](.agents/skills/refine/SKILL.md) | The goal is vague | A concrete request with acceptance criteria |
-| [**Adapt**](.agents/skills/adapt/SKILL.md) | The reader's experience matters | Tone and detail suited to the audience |
-| [**Plan**](.agents/skills/plan/SKILL.md) | Some tasks depend on others | Priorities and work that can run in parallel |
-| [**Build**](.agents/skills/build/SKILL.md) | A change needs implementation | A working first version |
-| [**Canvas**](.agents/skills/canvas/SKILL.md) | Users need to explore an idea | An editable diagram, dashboard or prototype |
-| [**Verify**](.agents/skills/verify/SKILL.md) | A result needs checking | Evidence for each requirement and fixes for failures |
-| [**Resume**](.agents/skills/resume/SKILL.md) | Work spans sessions or changes direction | A checkpoint and the next safe action |
-| [**Deliver**](.agents/skills/deliver/SKILL.md) | The work is ready or blocked | Usable outputs, limitations and next steps |
+| [`/refine`](skills/refine/SKILL.md) | The goal is vague | A concrete request with acceptance criteria |
+| [`/adapt`](skills/adapt/SKILL.md) | The reader's experience matters | Tone and detail suited to the audience |
+| [`/plan`](skills/plan/SKILL.md) | Some tasks depend on others | Priorities and work that can run in parallel |
+| [`/build`](skills/build/SKILL.md) | A change needs implementation | A working first version |
+| [`/canvas`](skills/canvas/SKILL.md) | Users need to explore an idea | An editable diagram, dashboard or prototype |
+| [`/verify`](skills/verify/SKILL.md) | A result needs checking | Evidence for each requirement and fixes for failures |
+| [`/resume`](skills/resume/SKILL.md) | Work spans sessions or changes direction | A checkpoint and the next safe action |
+| [`/deliver`](skills/deliver/SKILL.md) | The work is ready or blocked | Usable outputs, limitations and next steps |
 
 ## Chart demo
 
