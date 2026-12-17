@@ -1,4 +1,0 @@
-interface:
-  display_name: "urexpert · Canvas"
-  short_description: "Build or revise interactive diagrams, dashboards, simulations, prototypes or visual explanations."
-  default_prompt: "Use $urexpert-canvas to build or revise interactive diagrams, dashboards, simulations, prototypes or visual explanations."

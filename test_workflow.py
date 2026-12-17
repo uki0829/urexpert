@@ -1,3 +1,5 @@
+import subprocess
+import sys
 import tempfile
 import unittest
 from pathlib import Path
@@ -145,12 +147,20 @@ class SlashCommands(unittest.TestCase):
 
 
 class CodexSkills(unittest.TestCase):
-    def test_native_skills_match_sources(self):
-        from sync_codex import entries
-        expected = dict(entries())
-        root = Path('.agents/skills').resolve()
-        self.assertEqual(set(root.glob('*/SKILL.md')),
-                         {p for p in expected if p.name == 'SKILL.md'})
-        for path, content in expected.items():
-            self.assertEqual(path.read_text(encoding='utf8'), content,
-                             'Run python sync_codex.py to refresh native skills')
+    def test_installed_skills_match_sources(self):
+        with tempfile.TemporaryDirectory() as directory:
+            destination = Path(directory) / 'skills'
+            subprocess.run([sys.executable, 'sync_codex.py', '--dest', str(destination)],
+                           check=True, capture_output=True)
+            sources = list(Path('skills').glob('*/SKILL.md'))
+            self.assertEqual(len(sources), 8)
+            self.assertEqual({path.parent.name for path in destination.glob('*/SKILL.md')},
+                             {f'urexpert-{source.parent.name}' for source in sources})
+            for source in sources:
+                name = source.parent.name
+                installed = destination / f'urexpert-{name}'
+                expected = source.read_text(encoding='utf8').replace(
+                    f'\nname: {name}\n', f'\nname: urexpert-{name}\n', 1)
+                self.assertEqual((installed / 'SKILL.md').read_text(encoding='utf8'), expected)
+                metadata = (installed / 'agents' / 'openai.yaml').read_text(encoding='utf8')
+                self.assertIn(f'$urexpert-{name}', metadata)

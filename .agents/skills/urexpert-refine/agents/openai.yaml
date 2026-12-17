@@ -1,4 +1,0 @@
-interface:
-  display_name: "urexpert · Refine"
-  short_description: "Turn informal, incomplete or revised requests into testable execution specifications."
-  default_prompt: "Use $urexpert-refine to turn informal, incomplete or revised requests into testable execution specifications."

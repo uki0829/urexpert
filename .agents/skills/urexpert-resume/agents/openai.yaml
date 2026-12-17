@@ -1,4 +1,0 @@
-interface:
-  display_name: "urexpert · Resume"
-  short_description: "Persist and recover multi-step work across interruptions, failures or scope changes."
-  default_prompt: "Use $urexpert-resume to persist and recover multi-step work across interruptions, failures or scope changes."

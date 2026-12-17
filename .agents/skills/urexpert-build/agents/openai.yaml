@@ -1,4 +1,0 @@
-interface:
-  display_name: "urexpert · Build"
-  short_description: "Implement a deliverable or repair a failed requirement."
-  default_prompt: "Use $urexpert-build to implement a deliverable or repair a failed requirement."

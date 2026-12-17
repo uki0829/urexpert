@@ -1,14 +1,15 @@
-"""Build portable, namespaced Codex skills from the canonical Markdown modules."""
+"""Install namespaced Codex skills from the canonical Markdown modules."""
+import argparse
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent
 
 
-def entries():
+def entries(destination):
     for source in sorted((ROOT / "skills").glob("*/SKILL.md")):
         name = source.parent.name
         native = f"urexpert-{name}"
-        target = ROOT / ".agents" / "skills" / native
+        target = destination / native
         body = source.read_text(encoding="utf8")
         header = f"---\nname: {name}\n"
         if not body.startswith(header):
@@ -23,6 +24,12 @@ def entries():
 
 
 if __name__ == "__main__":
-    for path, text in entries():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--dest", type=Path, default=Path.home() / ".agents" / "skills",
+                        help="Codex skill directory (default: ~/.agents/skills)")
+    destination = parser.parse_args().dest.expanduser()
+    for path, text in list(entries(destination)):
         path.parent.mkdir(parents=True, exist_ok=True)
         path.write_text(text, encoding="utf8")
+        if path.name == "SKILL.md":
+            print(f"Installed ${path.parent.name} at {path.parent}")

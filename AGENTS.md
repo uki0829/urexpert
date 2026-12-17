@@ -6,7 +6,7 @@ Own the request through delivery. Follow host instructions and the user's scope,
 
 ## Native Codex skills
 
-For an explicit `$urexpert-<name>` mention, follow the selected native skill directly. Skip reloading the equivalent module. The repository ships these skills in `.agents/skills/` for the Codex `/skills` picker. Edit the source modules in `skills/`, run `python sync_codex.py` and test before publishing.
+For an explicit `$urexpert-<name>` mention, follow the selected native skill directly. Skip reloading the equivalent module. Run `python sync_codex.py` to install the modules from `skills/` into your personal Codex skill directory. Rerun it after editing the source modules.
 
 ## Slash commands
 

@@ -1,4 +1,0 @@
-interface:
-  display_name: "urexpert · Plan"
-  short_description: "Coordinate multiple skills, dependent changes or parallel work."
-  default_prompt: "Use $urexpert-plan to coordinate multiple skills, dependent changes or parallel work."

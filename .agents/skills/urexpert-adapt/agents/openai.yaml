@@ -1,4 +1,0 @@
-interface:
-  display_name: "urexpert · Adapt"
-  short_description: "Choose tone, expertise and detail for audience-sensitive tasks."
-  default_prompt: "Use $urexpert-adapt to choose tone, expertise and detail for audience-sensitive tasks."

@@ -27,17 +27,19 @@ Already cloned? Run `git pull --ff-only` in the repository. For a ZIP download, 
 
 ### Native Codex skills
 
-1. Open the **urexpert folder** in Codex and start a new session. If prompted, review the repository before trusting it.
-2. In Codex CLI or the IDE extension, type **`/skills`** and search for **urexpert**, or type **`$urexpert-`** to filter the skill picker.
-3. Select **urexpert · Verify** and give it a task. For example, try the following prompt.
+From the repository root, install all eight skills with Python 3.10+.
+
+```sh
+python sync_codex.py
+```
+
+The installer writes to `~/.agents/skills/` so Codex can use the skills across your projects. In Codex, type **`$urexpert-`** in the composer and select a skill, or open **Skills** in the desktop sidebar. In the CLI or the IDE extension, you can also use **`/skills`**. For example, in the urexpert project, try the following prompt.
 
 ```text
 $urexpert-verify Run the chart tests and explain any failures.
 ```
 
-Codex discovers the eight [project skills](.agents/skills/) directly. No Python setup is needed for discovery. The available menu depends on your client. If entries are missing, reopen the project, restart Codex and check that the skills are enabled. See [Codex skill discovery](https://developers.openai.com/codex/skills/).
-
-**Using another project?** Copy the desired `urexpert-*` folders from `.agents/skills/` into that project's `.agents/skills/`. For personal use across local projects, put them in `~/.agents/skills/` instead. Avoid installing the same skills at both scopes.
+Rerun the installer after updating the repository to refresh the installed skills. If they are missing from the picker, restart Codex. For a project-only installation, pass `--dest /path/to/project/.agents/skills` in place of the personal installation. See [Codex skill discovery](https://developers.openai.com/codex/skills/).
 
 ## Slash commands
 
@@ -66,7 +68,7 @@ python skills --preview /plan "Plan a CSV import feature"
 python skills /verify "Check the README links"
 ```
 
-Add `skills/my-skill/SKILL.md` to make `/my-skill` available in the launcher. After editing a module, run `python sync_codex.py` and commit the generated files in `.agents/skills/`. Remove obsolete generated folders when renaming or deleting skills. Update the routing table in `AGENTS.md` if the agent should also select it from ordinary requests.
+Add `skills/my-skill/SKILL.md` to make `/my-skill` available in the launcher. After editing a module, run `python sync_codex.py` to refresh your Codex installation. After renaming or deleting a module, remove the obsolete `urexpert-*` folder from your installation directory. Update the routing table in `AGENTS.md` if the agent should also select the skill from ordinary requests.
 
 ## How it works
 
