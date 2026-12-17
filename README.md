@@ -1,4 +1,4 @@
-# Agent skills repository
+# urexpert
 
 Open this directory in a coding agent that reads AGENTS.md. Give it one sentence, for example “Make our onboarding guide easier for a first-time contributor to follow and check the setup steps.” The host interprets the goal, chooses modules, operates tools and evaluates results. A host without automatic discovery can read AGENTS.md explicitly and follow the routing table. When integrating into another project, merge the guide with its existing instructions and copy the relevant hidden .agents/skills directories.
 
