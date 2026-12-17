@@ -1,0 +1,4 @@
+interface:
+  display_name: "urexpert · Verify"
+  short_description: "Evaluate a build, revised result or completion claim against requirements."
+  default_prompt: "Use $urexpert-verify to evaluate a build, revised result or completion claim against requirements."

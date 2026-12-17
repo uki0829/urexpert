@@ -23,15 +23,25 @@ git clone https://github.com/uki0829/urexpert.git
 cd urexpert
 ```
 
-Open the folder in an agent that reads [AGENTS.md](AGENTS.md). If your agent needs a pointer, ask it to follow that file. Then try this prompt.
+Already cloned? Run `git pull --ff-only` in the repository. For a ZIP download, extract the entire folder, including the hidden `.agents/` directory.
 
-> Make the chart demo easier for a first-time contributor to run. Try the steps yourself and show me what worked.
+### Native Codex skills
 
-A useful answer includes a revised guide, the exact command the agent ran, and what it saw in the browser. If a step fails, the agent should fix the instructions and try again.
+1. Open the **urexpert folder** in Codex and start a new session. If prompted, review the repository before trusting it.
+2. In Codex CLI or the IDE extension, type **`/skills`** and search for **urexpert**, or type **`$urexpert-`** to filter the skill picker.
+3. Select **urexpert · Verify** and give it a task. For example, try the following prompt.
 
-**Using an existing project?** Copy the skills you want from [`skills/`](skills/) and merge the relevant routing instructions into your own `AGENTS.md`. The skills need no Python installation or API key of their own. Your host agent provides the model, tools and permissions.
+```text
+$urexpert-verify Run the chart tests and explain any failures.
+```
+
+Codex discovers the eight [project skills](.agents/skills/) directly. No Python setup is needed for discovery. The available menu depends on your client. If entries are missing, reopen the project, restart Codex and check that the skills are enabled. See [Codex skill discovery](https://developers.openai.com/codex/skills/).
+
+**Using another project?** Copy the desired `urexpert-*` folders from `.agents/skills/` into that project's `.agents/skills/`. For personal use across local projects, put them in `~/.agents/skills/` instead. Avoid installing the same skills at both scopes.
 
 ## Slash commands
+
+Codex controls its top-level slash menu. Use `/skills` to access these skills. Direct shortcuts such as `/plan` can already belong to Codex.
 
 In a chat that reads `AGENTS.md` and forwards slash text, start a message with a skill name. For example, try one of these requests.
 
@@ -41,7 +51,7 @@ In a chat that reads `AGENTS.md` and forwards slash text, start a message with a
 /verify Run the chart tests and explain any failures
 ```
 
-Some clients reserve slash commands or use their own discovery folders. These instructions do not register native menu entries. If your client intercepts a command, use the terminal from the project root.
+To use the short slash commands from a terminal, run the launcher from the project root.
 
 ```sh
 python skills
@@ -56,7 +66,7 @@ python skills --preview /plan "Plan a CSV import feature"
 python skills /verify "Check the README links"
 ```
 
-Add `skills/my-skill/SKILL.md` to make `/my-skill` available automatically. Update the routing table in `AGENTS.md` if the agent should also select it from ordinary requests.
+Add `skills/my-skill/SKILL.md` to make `/my-skill` available in the launcher. After editing a module, run `python sync_codex.py` and commit the generated files in `.agents/skills/`. Remove obsolete generated folders when renaming or deleting skills. Update the routing table in `AGENTS.md` if the agent should also select it from ordinary requests.
 
 ## How it works
 
@@ -64,22 +74,22 @@ The [principal engineer profile](.agents/rules/urexpert.md) describes how urexpe
 
 ![Refine and plan the request with the audience in mind. Build, optionally add a visual, verify, and deliver. A failed check returns to build. Save checkpoints throughout.](docs/workflow.svg)
 
-For the onboarding request, the agent can review the guide and run the demo in parallel. If the chart works but the instructions miss a step, it revises the guide and tests the corrected steps. A simple question can skip the full workflow.
+For an onboarding request, the agent can review the guide and run the demo in parallel. If the chart works but the instructions miss a step, it revises the guide and tests the corrected steps. A simple question can skip the full workflow.
 
 ## Skill library
 
 Each skill is a standalone `SKILL.md`. Follow a link to inspect its inputs, procedure, guardrails and completion criteria.
 
-| Command | When to use it | What it produces |
-| :--- | :--- | :--- |
-| [`/refine`](skills/refine/SKILL.md) | The goal is vague | A concrete request with acceptance criteria |
-| [`/adapt`](skills/adapt/SKILL.md) | The reader's experience matters | Tone and detail suited to the audience |
-| [`/plan`](skills/plan/SKILL.md) | Some tasks depend on others | Priorities and work that can run in parallel |
-| [`/build`](skills/build/SKILL.md) | A change needs implementation | A working first version |
-| [`/canvas`](skills/canvas/SKILL.md) | Users need to explore an idea | An editable diagram, dashboard or prototype |
-| [`/verify`](skills/verify/SKILL.md) | A result needs checking | Evidence for each requirement and fixes for failures |
-| [`/resume`](skills/resume/SKILL.md) | Work spans sessions or changes direction | A checkpoint and the next safe action |
-| [`/deliver`](skills/deliver/SKILL.md) | The work is ready or blocked | Usable outputs, limitations and next steps |
+| Codex | Launcher | When to use it | What it produces |
+| :--- | :--- | :--- | :--- |
+| `$urexpert-refine` | [`/refine`](skills/refine/SKILL.md) | The goal is vague | A concrete request with acceptance criteria |
+| `$urexpert-adapt` | [`/adapt`](skills/adapt/SKILL.md) | The reader's experience matters | Tone and detail suited to the audience |
+| `$urexpert-plan` | [`/plan`](skills/plan/SKILL.md) | Some tasks depend on others | Priorities and work that can run in parallel |
+| `$urexpert-build` | [`/build`](skills/build/SKILL.md) | A change needs implementation | A working first version |
+| `$urexpert-canvas` | [`/canvas`](skills/canvas/SKILL.md) | Users need to explore an idea | An editable diagram, dashboard or prototype |
+| `$urexpert-verify` | [`/verify`](skills/verify/SKILL.md) | A result needs checking | Evidence for each requirement and fixes for failures |
+| `$urexpert-resume` | [`/resume`](skills/resume/SKILL.md) | Work spans sessions or changes direction | A checkpoint and the next safe action |
+| `$urexpert-deliver` | [`/deliver`](skills/deliver/SKILL.md) | The work is ready or blocked | Usable outputs, limitations and next steps |
 
 ## Chart demo
 

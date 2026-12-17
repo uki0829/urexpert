@@ -142,3 +142,15 @@ class SlashCommands(unittest.TestCase):
             self.assertEqual(args, (['codex', 'exec', '-'],))
             self.assertIn(Path('skills/build/SKILL.md').read_text(), kwargs['input'])
             self.assertIn('echo $(date)', kwargs['input'])
+
+
+class CodexSkills(unittest.TestCase):
+    def test_native_skills_match_sources(self):
+        from sync_codex import entries
+        expected = dict(entries())
+        root = Path('.agents/skills').resolve()
+        self.assertEqual(set(root.glob('*/SKILL.md')),
+                         {p for p in expected if p.name == 'SKILL.md'})
+        for path, content in expected.items():
+            self.assertEqual(path.read_text(encoding='utf8'), content,
+                             'Run python sync_codex.py to refresh native skills')

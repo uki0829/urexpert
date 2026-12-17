@@ -1,0 +1,4 @@
+interface:
+  display_name: "urexpert · Deliver"
+  short_description: "Hand off a verified result or communicate a genuine blocker."
+  default_prompt: "Use $urexpert-deliver to hand off a verified result or communicate a genuine blocker."
