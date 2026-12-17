@@ -1,0 +1,63 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 296" font-family="Arial,Helvetica,sans-serif" fill="#f4f7ff">
+<title>urexpert — agent skills</title>
+<defs>
+  <linearGradient id="ink" x2="1" y2=".4"><stop stop-color="#65ffe2"/><stop offset=".52" stop-color="#8a9aff"/><stop offset="1" stop-color="#fa89f8"/></linearGradient>
+  <radialGradient id="sky" cx=".76" cy=".5" r=".68"><stop stop-color="#292055"/><stop offset="1" stop-color="#0b1021"/></radialGradient>
+  <pattern id="dots" width="24" height="24" patternUnits="userSpaceOnUse"><circle cx="12" cy="12" r="1" fill="#dbeafe" opacity=".13"/></pattern>
+</defs>
+<rect width="960" height="296" rx="20" fill="url(#sky)"/>
+<rect width="960" height="296" rx="20" fill="url(#dots)"/>
+<g transform="translate(66 0) scale(.93 1)" stroke="url(#ink)" stroke-width="1.4" fill="none" opacity=".86">
+  <path d="M430 194 C590 230 697 -215 980 166"/>
+  <path d="M430 194 C590 220 697 -198 980 162"/>
+  <path d="M430 194 C590 210 697 -181 980 158"/>
+  <path d="M430 194 C590 200 697 -164 980 154"/>
+  <path d="M430 194 C590 190 697 -147 980 150"/>
+  <path d="M430 194 C590 180 697 -130 980 146"/>
+  <path d="M430 194 C590 170 697 -113 980 142"/>
+  <path d="M430 194 C590 160 697 -96 980 138"/>
+  <path d="M430 194 C590 150 697 -79 980 134"/>
+  <path d="M430 194 C590 140 697 -62 980 130"/>
+  <path d="M430 194 C590 130 697 -45 980 126"/>
+  <path d="M430 194 C590 120 697 -28 980 122"/>
+  <path d="M430 194 C590 110 697 -11 980 118"/>
+  <path d="M430 194 C590 100 697 6 980 114"/>
+  <path d="M430 194 C590 90 697 23 980 110"/>
+  <path d="M430 194 C590 80 697 40 980 106"/>
+  <path d="M430 194 C590 70 697 57 980 102"/>
+  <path d="M430 194 C590 60 697 74 980 98"/>
+  <path d="M430 194 C590 50 697 91 980 94"/>
+  <path d="M430 194 C590 40 697 108 980 90"/>
+  <path d="M430 194 C590 30 697 125 980 86"/>
+  <path d="M430 194 C590 20 697 142 980 82"/>
+  <path d="M430 194 C590 10 697 159 980 78"/>
+  <path d="M430 194 C590 0 697 176 980 74"/>
+  <path d="M430 194 C590 -10 697 193 980 70"/>
+  <path d="M430 194 C590 -20 697 210 980 66"/>
+  <path d="M430 194 C590 -30 697 227 980 62"/>
+  <path d="M430 194 C590 -40 697 244 980 58"/>
+  <path d="M430 194 C590 -50 697 261 980 54"/>
+  <path d="M430 194 C590 -60 697 278 980 50"/>
+  <path d="M430 194 C590 -70 697 295 980 46"/>
+  <path d="M430 194 C590 -80 697 312 980 42"/>
+  <path d="M430 194 C590 -90 697 329 980 38"/>
+  <path d="M430 194 C590 -100 697 346 980 34"/>
+  <path d="M430 194 C590 -110 697 363 980 30"/>
+  <path d="M430 194 C590 -120 697 380 980 26"/>
+  <path d="M430 194 C590 -130 697 397 980 22"/>
+  <path d="M430 194 C590 -140 697 414 980 18"/>
+  <path d="M430 194 C590 -150 697 431 980 14"/>
+  <path d="M430 194 C590 -160 697 448 980 10"/>
+</g>
+<g fill="#fff">
+  <path transform="translate(534 78) scale(1)" d="M0 -12 Q1 -1 11 0 Q1 1 0 12 Q-1 1 -11 0 Q-1 -1 0 -12"/>
+  <path transform="translate(854 65) scale(1.4)" d="M0 -12 Q1 -1 11 0 Q1 1 0 12 Q-1 1 -11 0 Q-1 -1 0 -12"/>
+  <path transform="translate(740 243) scale(0.8)" d="M0 -12 Q1 -1 11 0 Q1 1 0 12 Q-1 1 -11 0 Q-1 -1 0 -12"/>
+  <path transform="translate(920 174) scale(0.5)" d="M0 -12 Q1 -1 11 0 Q1 1 0 12 Q-1 1 -11 0 Q-1 -1 0 -12"/>
+  <path transform="translate(633 205) scale(0.6)" d="M0 -12 Q1 -1 11 0 Q1 1 0 12 Q-1 1 -11 0 Q-1 -1 0 -12"/>
+  <path transform="translate(468 145) scale(0.5)" d="M0 -12 Q1 -1 11 0 Q1 1 0 12 Q-1 1 -11 0 Q-1 -1 0 -12"/>
+</g>
+<text x="52" y="78" font-family="monospace" font-size="16" letter-spacing="3" fill="#88fce1">✦  AGENT SKILLS</text>
+<text x="46" y="174" font-size="96" font-weight="700" letter-spacing="-5">urexpert</text>
+<text x="52" y="226" fill="#cbd4ef" font-size="23">From prompt to tested result.</text>
+</svg>
