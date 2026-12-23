@@ -19,7 +19,8 @@ class Tests(unittest.TestCase):
     def test_modules(self):
         guide = Path('AGENTS.md').read_text()
         modules = list(Path('skills').glob('*/SKILL.md'))
-        self.assertGreaterEqual(len(modules), 8)
+        self.assertIn(Path('skills/excelsior/SKILL.md'), modules)
+        self.assertGreaterEqual(len(modules), 9)
         for path in modules:
             body = path.read_text()
             self.assertIn(path.parent.name, guide)
@@ -153,7 +154,6 @@ class CodexSkills(unittest.TestCase):
             subprocess.run([sys.executable, 'sync_codex.py', '--dest', str(destination)],
                            check=True, capture_output=True)
             sources = list(Path('skills').glob('*/SKILL.md'))
-            self.assertEqual(len(sources), 8)
             self.assertEqual({path.parent.name for path in destination.glob('*/SKILL.md')},
                              {f'urexpert-{source.parent.name}' for source in sources})
             for source in sources:

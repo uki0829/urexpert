@@ -3,7 +3,7 @@
 </p>
 
 <p align="center">
-  <strong>Eight Markdown skills for coding agents.</strong><br>
+  <strong>Nine Markdown skills for coding agents.</strong><br>
   Give your agent a goal. It picks the skills it needs, checks its work, and shows you the evidence.
 </p>
 
@@ -27,7 +27,7 @@ Already cloned? Run `git pull --ff-only` in the repository. For a ZIP download, 
 
 ### Native Codex skills
 
-From the repository root, install all eight skills with Python 3.10+.
+From the repository root, install all nine skills with Python 3.10+.
 
 ```sh
 python sync_codex.py
@@ -84,6 +84,7 @@ Each skill is a standalone `SKILL.md`. Follow a link to inspect its inputs, proc
 
 | Codex | Launcher | When to use it | What it produces |
 | :--- | :--- | :--- | :--- |
+| `$urexpert-excelsior` | [`/excelsior`](skills/excelsior/SKILL.md) | You want to polish a draft prompt | A clearer prompt of similar length that preserves every detail |
 | `$urexpert-refine` | [`/refine`](skills/refine/SKILL.md) | The goal is vague | A concrete request with acceptance criteria |
 | `$urexpert-adapt` | [`/adapt`](skills/adapt/SKILL.md) | The reader's experience matters | Tone and detail suited to the audience |
 | `$urexpert-plan` | [`/plan`](skills/plan/SKILL.md) | Some tasks depend on others | Priorities and work that can run in parallel |
@@ -92,6 +93,16 @@ Each skill is a standalone `SKILL.md`. Follow a link to inspect its inputs, proc
 | `$urexpert-verify` | [`/verify`](skills/verify/SKILL.md) | A result needs checking | Evidence for each requirement and fixes for failures |
 | `$urexpert-resume` | [`/resume`](skills/resume/SKILL.md) | Work spans sessions or changes direction | A checkpoint and the next safe action |
 | `$urexpert-deliver` | [`/deliver`](skills/deliver/SKILL.md) | The work is ready or blocked | Usable outputs, limitations and next steps |
+
+### Polish a prompt
+
+> $urexpert-excelsior take the notes and make me 3 bullets for my manager, leave out names and only add dates if the notes have them
+
+Excelsior returns just the revised prompt.
+
+> Summarize the notes in 3 bullet points for my manager. Omit names and include dates only if they appear in the notes.
+
+“Write a dated summary for my manager” loses the bullet count, drops the privacy constraint and makes dates mandatory.
 
 ## Chart demo
 

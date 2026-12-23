@@ -20,6 +20,7 @@ Read only the relevant `skills/<name>/SKILL.md` when its trigger arises. Use the
 
 | Trigger | Skill | Result |
 |---|---|---|
+| Polish or clarify an existing AI prompt | excelsior | Return the revised prompt and stop unless asked to run it |
 | Ambiguous goal, multiple constraints or changed scope | refine | Internal specification |
 | Audience, tone or depth matters | adapt | Communication choices |
 | Multiple outputs or dependencies | plan | Ordered work graph |
